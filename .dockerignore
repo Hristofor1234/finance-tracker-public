@@ -1,0 +1,13 @@
+.venv/
+venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.git/
+.env
+credentials/
+data/
+*.xlsx
+*.log
+*.bak*

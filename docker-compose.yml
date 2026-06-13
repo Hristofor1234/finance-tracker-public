@@ -1,0 +1,40 @@
+services:
+  finance-tracker-bot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: finance-tracker-bot
+    restart: unless-stopped
+    command: ["python", "run_bot.py"]
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Almaty}
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./data:/app/data
+    networks:
+      - finance-tracker-net
+
+  finance-tracker-api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: finance-tracker-api
+    restart: unless-stopped
+    command: ["python", "run_api.py"]
+    env_file:
+      - .env
+    environment:
+      - TZ=${TZ:-Asia/Almaty}
+    volumes:
+      - ./credentials:/app/credentials:ro
+      - ./data:/app/data
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks:
+      - finance-tracker-net
+
+networks:
+  finance-tracker-net:
+    name: finance-tracker-net

@@ -1,0 +1,17 @@
+.env
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+data/
+*.xlsx
+credentials/
+*.json
+*.bak
+*.bak_*
+*.backup
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+.codex*/
